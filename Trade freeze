@@ -1,0 +1,265 @@
+-- HAYCH UI - Raw Black Box MM2 Trade Scam | Movable, White Outline, Avatar Circle
+-- No libs, pure Roblox UI, boss mode
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local lp = Players.LocalPlayer
+local pgui = lp:WaitForChild("PlayerGui")
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "HaychBlackBox"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = pgui
+
+-- Main Frame (black box)
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "Main"
+mainFrame.Size = UDim2.new(0, 280, 0, 320)
+mainFrame.Position = UDim2.new(0.5, -140, 0.5, -160)
+mainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)  -- Deep black
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+-- White outline (stroke)
+local outline = Instance.new("UIStroke")
+outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+outline.Color = Color3.fromRGB(255, 255, 255)
+outline.Thickness = 2
+outline.Transparency = 0.3
+outline.Parent = mainFrame
+
+-- Corner rounding
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = mainFrame
+
+-- Top bar for dragging (title area)
+local topBar = Instance.new("Frame")
+topBar.Name = "TopBar"
+topBar.Size = UDim2.new(1, 0, 0, 40)
+topBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+topBar.BorderSizePixel = 0
+topBar.Parent = mainFrame
+
+local topCorner = Instance.new("UICorner")
+topCorner.CornerRadius = UDim.new(0, 12)
+topCorner.Parent = topBar
+
+-- Title text "HAYCH UI"
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 1, 0)
+title.BackgroundTransparency = 1
+title.Text = "HAYCH UI"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 20
+title.Font = Enum.Font.GothamBold
+title.Parent = topBar
+
+-- Avatar circle (up top, under title)
+local avatarFrame = Instance.new("Frame")
+avatarFrame.Size = UDim2.new(0, 80, 0, 80)
+avatarFrame.Position = UDim2.new(0.5, -40, 0, 50)
+avatarFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+avatarFrame.BorderSizePixel = 0
+avatarFrame.Parent = mainFrame
+
+local avatarCorner = Instance.new("UICorner")
+avatarCorner.CornerRadius = UDim.new(1, 0)  -- Full circle
+avatarCorner.Parent = avatarFrame
+
+local avatarStroke = Instance.new("UIStroke")
+avatarStroke.Color = Color3.fromRGB(255, 255, 255)
+avatarStroke.Thickness = 2
+avatarStroke.Transparency = 0.4
+avatarStroke.Parent = avatarFrame
+
+local avatarImg = Instance.new("ImageLabel")
+avatarImg.Size = UDim2.new(1, -8, 1, -8)
+avatarImg.Position = UDim2.new(0, 4, 0, 4)
+avatarImg.BackgroundTransparency = 1
+avatarImg.Image = "rbxassetid://0"  -- Placeholder
+avatarImg.Parent = avatarFrame
+
+local avatarCornerInner = Instance.new("UICorner")
+avatarCornerInner.CornerRadius = UDim.new(1, 0)
+avatarCornerInner.Parent = avatarImg
+
+-- Username input
+local userInput = Instance.new("TextBox")
+userInput.Name = "EnterUser"
+userInput.Size = UDim2.new(0.8, 0, 0, 35)
+userInput.Position = UDim2.new(0.1, 0, 0, 140)
+userInput.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+userInput.TextColor3 = Color3.fromRGB(220, 220, 220)
+userInput.PlaceholderText = "Enter username..."
+userInput.Text = ""
+userInput.Font = Enum.Font.Gotham
+userInput.TextSize = 16
+userInput.ClearTextOnFocus = false
+userInput.Parent = mainFrame
+
+local inputCorner = Instance.new("UICorner")
+inputCorner.CornerRadius = UDim.new(0, 8)
+inputCorner.Parent = userInput
+
+local inputStroke = Instance.new("UIStroke")
+inputStroke.Color = Color3.fromRGB(180, 180, 180)
+inputStroke.Thickness = 1
+inputStroke.Parent = userInput
+
+-- Freeze button
+local freezeBtn = Instance.new("TextButton")
+freezeBtn.Size = UDim2.new(0.8, 0, 0, 40)
+freezeBtn.Position = UDim2.new(0.1, 0, 0, 185)
+freezeBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+freezeBtn.TextColor3 = Color3.fromRGB(255, 100, 100)
+freezeBtn.Text = "Freeze Trade: OFF"
+freezeBtn.Font = Enum.Font.GothamSemibold
+freezeBtn.TextSize = 18
+freezeBtn.Parent = mainFrame
+
+local freezeCorner = Instance.new("UICorner")
+freezeCorner.CornerRadius = UDim.new(0, 8)
+freezeCorner.Parent = freezeBtn
+
+-- Auto accept button
+local autoBtn = Instance.new("TextButton")
+autoBtn.Size = UDim2.new(0.8, 0, 0, 40)
+autoBtn.Position = UDim2.new(0.1, 0, 0, 235)
+autoBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+autoBtn.TextColor3 = Color3.fromRGB(100, 255, 100)
+autoBtn.Text = "Auto Accept: OFF"
+autoBtn.Font = Enum.Font.GothamSemibold
+autoBtn.TextSize = 18
+autoBtn.Parent = mainFrame
+
+local autoCorner = Instance.new("UICorner")
+autoCorner.CornerRadius = UDim.new(0, 8)
+autoCorner.Parent = autoBtn
+
+-- Status label
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(0.8, 0, 0, 30)
+status.Position = UDim2.new(0.1, 0, 0, 285)
+status.BackgroundTransparency = 1
+status.TextColor3 = Color3.fromRGB(200, 200, 200)
+status.Text = "Status: Idle"
+status.Font = Enum.Font.Gotham
+status.TextSize = 14
+status.Parent = mainFrame
+
+-- Draggable logic
+local dragging, dragInput, dragStart, startPos
+topBar.InputBegan:Connect(function(input)
+   if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+      dragging = true
+      dragStart = input.Position
+      startPos = mainFrame.Position
+      
+      input.Changed:Connect(function()
+         if input.UserInputState == Enum.UserInputState.End then
+            dragging = false
+         end
+      end)
+   end
+end)
+
+topBar.InputChanged:Connect(function(input)
+   if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+      dragInput = input
+   end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+   if input == dragInput and dragging then
+      local delta = input.Position - dragStart
+      mainFrame.Position = UDim2.new(
+         startPos.X.Scale,
+         startPos.X.Offset + delta.X,
+         startPos.Y.Scale,
+         startPos.Y.Offset + delta.Y
+      )
+   end
+end)
+
+-- Username -> Avatar logic
+local victimName = ""
+userInput.FocusLost:Connect(function(enterPressed)
+   if enterPressed then
+      victimName = userInput.Text
+      status.Text = "Scanning " .. victimName .. "..."
+      
+      pcall(function()
+         local userId = Players:GetUserIdFromNameAsync(victimName)
+         if userId then
+            local content, isReady = Players:GetUserThumbnailAsync(userId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size420x420)
+            if isReady and content then
+               avatarImg.Image = content
+               status.Text = victimName .. " locked in"
+            else
+               avatarImg.Image = "rbxassetid://0"
+               status.Text = "Avatar not ready"
+            end
+         else
+            status.Text = "User not found"
+         end
+      end)
+   end
+end)
+
+-- Freeze toggle logic
+local freezeActive = false
+freezeBtn.MouseButton1Click:Connect(function()
+   freezeActive = not freezeActive
+   freezeBtn.Text = "Freeze Trade: " .. (freezeActive and "ON" or "OFF")
+   freezeBtn.BackgroundColor3 = freezeActive and Color3.fromRGB(80, 0, 0) or Color3.fromRGB(40, 40, 40)
+   status.Text = freezeActive and "Freeze ACTIVE" or "Freeze off"
+end)
+
+-- Auto accept toggle
+local autoActive = false
+autoBtn.MouseButton1Click:Connect(function()
+   autoActive = not autoActive
+   autoBtn.Text = "Auto Accept: " .. (autoActive and "ON" or "OFF")
+   autoBtn.BackgroundColor3 = autoActive and Color3.fromRGB(0, 80, 0) or Color3.fromRGB(40, 40, 40)
+   status.Text = autoActive and "Auto ACCEPT primed" or "Auto off"
+end)
+
+-- Core scam loop
+spawn(function()
+   while true do
+      task.wait(0.3)
+      if freezeActive then
+         pcall(function()
+            local trade = lp.PlayerGui:FindFirstChild("Trade")
+            if trade and trade.Enabled and trade.Frame then
+               local other = trade.Frame:FindFirstChild("OtherOffer")
+               if other then
+                  other.Active = false
+                  other.Selectable = false
+               end
+            end
+         end)
+      end
+      
+      if autoActive then
+         pcall(function()
+            local trade = lp.PlayerGui:FindFirstChild("Trade")
+            if trade and trade.Frame and trade.Frame.AcceptButton and trade.Frame.AcceptButton.Visible then
+               local txt = trade.Frame.AcceptButton.Text or ""
+               if txt:find("Accept") or txt:find("Ready") then
+                  ReplicatedStorage.Trade.AcceptTrade:FireServer()
+                  status.Text = "AUTO GRABBED - bag check"
+                  task.wait(1.2)
+               end
+            end
+         end)
+      end
+   end
+end)
+
+-- Quick notify on load
+lp.PlayerGui:SetTopbarTransparency(0)  -- Optional visibility
+print("HAYCH BLACK BOX loaded - drag from top, enter user, freeze & grab, boss.")
